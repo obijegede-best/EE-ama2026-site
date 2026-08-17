@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMA — Ask Me Anything | Everything's Education</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Petit+Formal+Script&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF3E6;
+    --cream-soft:#FFFBF3;
+    --navy:#16223F;
+    --navy-deep:#0F1830;
+    --yellow:#F2B300;
+    --orange:#EE7B2E;
+    --green:#8FAE3C;
+    --red:#E5473F;
+    --red-deep:#C93830;
+    --panel:#F7EAD7;
+    --ink:#241C12;
+    --line: rgba(22,34,63,0.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:56px 0 40px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .eyebrow{
+    font-family:'Inter',sans-serif;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:0.28em;
+    color:var(--navy);
+    text-transform:uppercase;
+    opacity:0;
+    animation:riseIn .7s ease forwards;
+  }
+  .rule{
+    width:64px;height:1px;background:var(--red);
+    margin:16px auto;
+    opacity:0;
+    animation:riseIn .7s ease .1s forwards;
+  }
+  .cap{
+    font-size:20px;
+    color:var(--yellow);
+    opacity:0;
+    animation:riseIn .7s ease .15s forwards;
+  }
+  h1.title{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(64px,20vw,108px);
+    line-height:0.9;
+    color:var(--navy);
+    margin:18px 0 4px;
+    letter-spacing:-0.01em;
+    opacity:0;
+    animation:riseIn .8s ease .2s forwards;
+  }
+  h1.title .a1{color:var(--yellow);}
+  h1.title .m{color:var(--orange);}
+  h1.title .a2{color:var(--green);}
+  .script{
+    font-family:'Petit Formal Script',cursive;
+    font-size:clamp(34px,9vw,50px);
+    color:var(--red);
+    margin:0 0 18px;
+    opacity:0;
+    animation:riseIn .8s ease .3s forwards;
+  }
+  .subhead{
+    font-family:'Fraunces',serif;
+    font-size:clamp(22px,5vw,28px);
+    font-weight:500;
+    color:var(--navy);
+    margin:0 0 18px;
+    opacity:0;
+    animation:riseIn .8s ease .38s forwards;
+  }
+  .lede{
+    max-width:480px;
+    margin:0 auto;
+    font-size:16px;
+    line-height:1.65;
+    color:#4A4238;
+    opacity:0;
+    animation:riseIn .8s ease .46s forwards;
+  }
+  .lede strong{color:var(--red-deep);}
+  @keyframes riseIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+  @media (prefers-reduced-motion: reduce){
+    .eyebrow,.rule,.cap,h1.title,.script,.subhead,.lede{animation:none;opacity:1;}
+  }
+
+  /* ---------- ILLUSTRATION ---------- */
+  .illustration{
+    display:flex;justify-content:center;margin:28px 0 8px;
+  }
+
+  /* ---------- CHIPS ---------- */
+  .chip-row{
+    display:flex;justify-content:center;gap:10px;flex-wrap:wrap;
+    margin:30px 0 6px;
+  }
+  .chip{
+    display:flex;align-items:center;gap:8px;
+    background:var(--cream-soft);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:9px 16px;
+    font-size:13px;
+    color:var(--navy);
+    font-weight:500;
+  }
+  .chip .dot{width:6px;height:6px;border-radius:50%;background:var(--red);}
+
+  /* ---------- DETAILS BAR ---------- */
+  .details{
+    margin:44px 0 8px;
+    background:var(--panel);
+    border-radius:20px;
+    padding:32px 20px;
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:24px;
+    text-align:center;
+  }
+  @media (max-width:560px){
+    .details{grid-template-columns:1fr;}
+    .details .col + .col{border-top:1px solid rgba(30,42,71,0.12);padding-top:22px;}
+  }
+  .details .col + .col{border-left:1px solid rgba(30,42,71,0.12);}
+  @media (max-width:560px){.details .col + .col{border-left:none;}}
+  .details svg{color:var(--navy);margin-bottom:8px;opacity:0.75;}
+  .col-label{
+    font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;
+    color:var(--navy);margin-bottom:6px;opacity:0.65;
+  }
+  .col-value{
+    font-family:'Fraunces',serif;font-weight:600;font-size:20px;color:var(--navy);
+    line-height:1.25;
+  }
+  .details .col:nth-child(1) .col-value{color:var(--red-deep);}
+  .details .col:nth-child(2) .col-value{color:var(--green);}
+  .details .col:nth-child(3) .col-value{color:var(--orange);}
+  .col-sub{font-size:13px;color:#5c5347;margin-top:3px;}
+
+  /* ---------- COUNTDOWN ---------- */
+  .countdown{
+    display:flex;justify-content:center;gap:10px;margin:34px 0 6px;flex-wrap:wrap;
+  }
+  .cd-unit{
+    background:var(--navy);color:var(--cream-soft);
+    border-radius:14px;
+    padding:14px 16px;
+    min-width:68px;
+    text-align:center;
+  }
+  .cd-num{font-family:'Fraunces',serif;font-size:26px;font-weight:600;}
+  .cd-label{font-size:9px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.75;margin-top:2px;}
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{margin:64px 0;}
+  .section-head{text-align:center;margin-bottom:32px;}
+  .section-eyebrow{
+    font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--red);
+    margin-bottom:8px;
+  }
+  .section-title{
+    font-family:'Fraunces',serif;font-weight:600;font-size:28px;color:var(--navy);
+  }
+
+  /* ---------- EXPECT GRID ---------- */
+  .expect{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+  }
+  @media (max-width:560px){.expect{grid-template-columns:1fr;}}
+  .expect-card{
+    background:var(--cream-soft);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:24px 18px;
+    text-align:center;
+  }
+  .expect-card svg{margin-bottom:12px;}
+  .expect-card h3{
+    font-family:'Fraunces',serif;font-size:16px;font-weight:600;margin:0 0 6px;
+  }
+  .expect-card p{font-size:13.5px;color:#5c5347;line-height:1.5;margin:0;}
+  .expect-card:nth-child(1) svg, .expect-card:nth-child(1) h3{color:var(--orange);}
+  .expect-card:nth-child(2) svg, .expect-card:nth-child(2) h3{color:var(--green);}
+  .expect-card:nth-child(3) svg, .expect-card:nth-child(3) h3{color:var(--red-deep);}
+
+  /* ---------- NOTE CARD (original message) ---------- */
+  .note{
+    background:var(--red-deep);
+    color:var(--cream-soft);
+    border-radius:20px;
+    padding:36px 30px;
+    position:relative;
+  }
+  .note .quote-mark{
+    font-family:'Fraunces',serif;
+    font-size:64px;
+    color:var(--yellow);
+    line-height:0.4;
+    display:block;
+    margin-bottom:14px;
+  }
+  .note p{
+    font-size:16px;line-height:1.75;color:#FBEADD;margin:0 0 14px;
+  }
+  .note .sign{
+    font-family:'Petit Formal Script',cursive;
+    font-size:26px;color:var(--yellow);margin-top:6px;
+  }
+
+  /* ---------- FORM CARDS ---------- */
+  .form-card{
+    background:var(--cream-soft);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:32px 26px;
+  }
+  .form-card + .form-card{margin-top:24px;}
+  .form-card h3{
+    font-family:'Fraunces',serif;font-weight:600;font-size:20px;color:var(--navy);margin:0 0 6px;
+  }
+  .form-card .desc{font-size:13.5px;color:#5c5347;margin:0 0 20px;line-height:1.5;}
+  label{
+    display:block;font-size:12px;font-weight:600;letter-spacing:0.04em;color:var(--navy);
+    margin:0 0 6px;text-transform:uppercase;
+  }
+  input[type=text],input[type=email],textarea,select{
+    width:100%;
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    padding:12px 14px;
+    border-radius:10px;
+    border:1px solid var(--line);
+    background:#fff;
+    color:var(--ink);
+    margin-bottom:16px;
+  }
+  input:focus,textarea:focus,select:focus{
+    outline:2px solid var(--red);outline-offset:1px;border-color:var(--red);
+  }
+  textarea{resize:vertical;min-height:80px;}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media (max-width:480px){.field-row{grid-template-columns:1fr;}}
+  button.submit{
+    width:100%;
+    background:var(--red-deep);
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    padding:14px 18px;
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:14px;
+    letter-spacing:0.02em;
+    cursor:pointer;
+    transition:background .15s ease, transform .1s ease;
+  }
+  button.submit:hover{background:var(--navy);}
+  button.submit:active{transform:scale(0.99);}
+  button.submit:disabled{opacity:0.6;cursor:default;}
+  .status-msg{
+    margin-top:12px;font-size:13.5px;text-align:center;
+  }
+  .status-msg.ok{color:var(--green);}
+  .status-msg.err{color:var(--red-deep);}
+  .social-proof{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    margin-top:16px;font-size:12.5px;color:#7a705f;
+  }
+  .social-proof .n{font-weight:700;color:var(--red-deep);}
+
+  .questions-preview{margin-top:18px;}
+  .questions-preview .q-item{
+    font-size:13.5px;color:#4A4238;padding:13px 0;border-top:1px solid var(--line);line-height:1.55;
+  }
+  .questions-preview .q-item:first-child{border-top:none;padding-top:2px;}
+  .questions-preview .q-item strong{color:var(--navy);display:block;margin-bottom:3px;font-weight:600;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    text-align:center;padding:56px 0 44px;
+  }
+  footer .fline{
+    font-family:'Petit Formal Script',cursive;
+    font-size:26px;color:var(--red);
+    margin-bottom:6px;
+  }
+  footer .brand{
+    font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--navy);opacity:0.6;
+  }
+
+  .banner{
+    background:var(--navy);color:var(--cream-soft);
+    text-align:center;border-radius:14px;
+    padding:12px 18px;font-size:13px;font-weight:500;letter-spacing:0.02em;
+    margin-top:18px;
+  }
+  .banner strong{color:var(--yellow);}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="eyebrow">You ask. I answer.</div>
+    <div class="rule"></div>
+    <div class="cap">🎓</div>
+    <h1 class="title"><span class="a1">A</span><span class="m">M</span><span class="a2">A</span></h1>
+    <div class="script">Ask Me Anything</div>
+    <div class="subhead">For parents. About education. Real answers.</div>
+    <p class="lede">A <strong>45-minute</strong> live session for parents of children through the <strong>prep years — age 4 to 13 (Reception to Year 8)</strong> — with a special focus on those starting Reception for the first time. Come and ask, in real time, whatever's on your mind about navigating the British education system.</p>
+
+    <div class="illustration">
+      <svg width="220" height="120" viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- book stack -->
+        <rect x="18" y="86" width="120" height="14" rx="3" fill="none" stroke="#16223F" stroke-width="1.6"/>
+        <rect x="24" y="72" width="108" height="14" rx="3" fill="none" stroke="#EE7B2E" stroke-width="1.6"/>
+        <rect x="30" y="58" width="96" height="14" rx="3" fill="none" stroke="#8FAE3C" stroke-width="1.6"/>
+        <!-- apple -->
+        <circle cx="168" cy="70" r="18" fill="#8FAE3C" fill-opacity="0.16" stroke="#8FAE3C" stroke-width="1.6"/>
+        <path d="M168 52 C168 46 173 44 176 45" fill="none" stroke="#16223F" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M170 48 C176 44 182 47 181 53" fill="none" stroke="#16223F" stroke-width="1.2" stroke-linecap="round"/>
+        <!-- pencil cup -->
+        <path d="M186 100 L190 70 H210 L214 100 Z" fill="none" stroke="#16223F" stroke-width="1.6"/>
+        <line x1="193" y1="70" x2="188" y2="40" stroke="#F2B300" stroke-width="2" stroke-linecap="round"/>
+        <line x1="200" y1="70" x2="202" y2="36" stroke="#E5473F" stroke-width="2" stroke-linecap="round"/>
+        <line x1="207" y1="70" x2="212" y2="42" stroke="#EE7B2E" stroke-width="2" stroke-linecap="round"/>
+        <!-- question mark accent -->
+        <text x="4" y="34" font-family="Fraunces, serif" font-size="34" fill="#E5473F" opacity="0.9">?</text>
+      </svg>
+    </div>
+
+    <div class="chip-row">
+      <div class="chip"><span class="dot"></span>Age 4 – 13 (Reception–Year 8)</div>
+      <div class="chip"><span class="dot"></span>Live on Zoom</div>
+      <div class="chip"><span class="dot"></span>Spaces limited</div>
+    </div>
+  </section>
+
+  <!-- DETAILS -->
+  <section class="details" id="details">
+    <div class="col">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+      <div class="col-label">Date</div>
+      <div class="col-value">Tuesday<br>25 August</div>
+    </div>
+    <div class="col">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      <div class="col-label">Where</div>
+      <div class="col-value">Zoom</div>
+      <div class="col-sub">Link sent after registration</div>
+    </div>
+    <div class="col">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+      <div class="col-label">Time</div>
+      <div class="col-value">8:00 – 8:45</div>
+      <div class="col-sub">45 minutes, UK time</div>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <div class="countdown" id="countdown">
+    <div class="cd-unit"><div class="cd-num" id="cd-d">–</div><div class="cd-label">Days</div></div>
+    <div class="cd-unit"><div class="cd-num" id="cd-h">–</div><div class="cd-label">Hours</div></div>
+    <div class="cd-unit"><div class="cd-num" id="cd-m">–</div><div class="cd-label">Mins</div></div>
+    <div class="cd-unit"><div class="cd-num" id="cd-s">–</div><div class="cd-label">Secs</div></div>
+  </div>
+
+  <!-- WHAT TO EXPECT -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-eyebrow">What to expect</div>
+      <div class="section-title">Come with your questions.<br>Leave with clarity.</div>
+    </div>
+    <div class="expect">
+      <div class="expect-card">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><circle cx="17" cy="7" r="2.5"/><path d="M14 21c0-3 1.5-5 4-5s4.5 1.5 5 4"/></svg>
+        <h3>Ask anything</h3>
+        <p>No question is too small — from admissions timelines to keeping a curious child challenged.</p>
+      </div>
+      <div class="expect-card">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.4.3.5.7.5 1.1v1h6v-1c0-.4.1-.8.5-1.1A6 6 0 0 0 12 3z"/></svg>
+        <h3>Practical guidance</h3>
+        <p>Real, actionable insight — not generic advice — grounded in the British school system.</p>
+      </div>
+      <div class="expect-card">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
+        <h3>Stay ahead</h3>
+        <p>Leave with a clearer plan to help your child thrive at every stage, from Reception right through to Year 8.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / WHO IT'S FOR -->
+  <section class="section">
+    <div class="note">
+      <span class="quote-mark">&ldquo;</span>
+      <p>This AMA is for any parent navigating prep school — from Reception starters at 4, right through to Year 8 leavers at 13.</p>
+      <p>Whether you're weighing up schools, settling a child into Reception for the first time, or thinking ahead to 11+ or 13+, this is your chance to ask, in real time, whatever's on your mind.</p>
+      <p>45 minutes only — so come with your questions and queries ready.</p>
+      <div class="sign">Everything's Education</div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-eyebrow">Before you join</div>
+      <div class="section-title">A few questions parents ask</div>
+    </div>
+    <div class="form-card">
+      <div class="questions-preview">
+        <div class="q-item"><strong>My child hasn't started school yet — is this still for me?</strong><br>Yes — we'll cover Reception starts specifically, from settling in to what the first term actually looks like.</div>
+        <div class="q-item"><strong>What if I don't have a question yet?</strong><br>Come anyway. Hearing other parents' questions is often just as useful.</div>
+        <div class="q-item"><strong>Is this only about entrance exams?</strong><br>No — everyday things like homework routines, picking up on a struggling subject early, or choosing extracurriculars are just as welcome.</div>
+        <div class="q-item"><strong>Will there be a recording?</strong><br>No recording — it's a live, honest conversation, so please come on the day if you can.</div>
+        <div class="q-item"><strong>My child is in Year 7 or 8 — is it too late for this?</strong><br>Not at all — plenty comes up around 13+ transitions and next steps too.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBMIT A QUESTION -->
+  <section class="section">
+    <div class="form-card">
+      <h3>Send your question ahead of time</h3>
+      <p class="desc">With only 45 minutes, questions submitted in advance get priority. Submitting opens a pre-filled email to send your question directly — feel free to stay anonymous.</p>
+      <form id="question-form" name="question" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="question">
+        <p style="position:absolute;left:-9999px;" aria-hidden="true"><label>Leave blank: <input name="bot-field"></label></p>
+        <label for="q-name">Your name (optional)</label>
+        <input type="text" id="q-name" name="name" placeholder="e.g. Priya's mum">
+        <label for="q-text">Your question</label>
+        <textarea id="q-text" name="question" placeholder="What would you like answered on the day?" required></textarea>
+        <button type="submit" class="submit" id="q-submit">Submit question</button>
+        <div class="status-msg" id="q-status"></div>
+      </form>
+    </div>
+
+    <!-- RSVP -->
+    <div class="form-card">
+      <h3>Register your spot</h3>
+      <p class="desc">Spaces are limited — register and the Zoom link is emailed to you straight away.</p>
+      <form id="rsvp-form" name="rsvp" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="rsvp">
+        <p style="position:absolute;left:-9999px;" aria-hidden="true"><label>Leave blank: <input name="bot-field"></label></p>
+        <div class="field-row">
+          <div>
+            <label for="r-name">Parent name</label>
+            <input type="text" id="r-name" name="name" required>
+          </div>
+          <div>
+            <label for="r-child">Child's year group</label>
+            <select id="r-child" name="child" required>
+              <option value="" disabled selected>Select</option>
+              <option>Reception</option>
+              <option>Year 1</option>
+              <option>Year 2</option>
+              <option>Year 3</option>
+              <option>Year 4</option>
+              <option>Year 5</option>
+              <option>Year 6</option>
+              <option>Year 7</option>
+              <option>Year 8</option>
+              <option>Not yet at school</option>
+            </select>
+          </div>
+        </div>
+        <label for="r-email">Email address</label>
+        <input type="email" id="r-email" name="email" placeholder="you@example.com" required>
+        <label for="r-phone">WhatsApp number (optional)</label>
+        <input type="text" id="r-phone" name="phone" placeholder="For a reminder closer to the date">
+        <button type="submit" class="submit" id="r-submit">Register for the AMA</button>
+        <div class="status-msg" id="r-status"></div>
+      </form>
+      <div class="banner">Spaces are <strong>limited</strong> — register early to secure your spot.</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fline">Together, let's build confident,<br>capable and future-ready children.</div>
+    <div class="brand">Everything's Education</div>
+  </footer>
+
+</div>
+
+<script>
+// ---------- Countdown ----------
+const target = new Date("2026-08-25T08:00:00+01:00").getTime();
+function tick(){
+  const now = Date.now();
+  const diff = target - now;
+  if(diff <= 0){
+    document.getElementById('cd-d').textContent = '0';
+    document.getElementById('cd-h').textContent = '0';
+    document.getElementById('cd-m').textContent = '0';
+    document.getElementById('cd-s').textContent = '0';
+    return;
+  }
+  const d = Math.floor(diff/(1000*60*60*24));
+  const h = Math.floor((diff/(1000*60*60))%24);
+  const m = Math.floor((diff/(1000*60))%60);
+  const s = Math.floor((diff/1000)%60);
+  document.getElementById('cd-d').textContent = d;
+  document.getElementById('cd-h').textContent = h;
+  document.getElementById('cd-m').textContent = m;
+  document.getElementById('cd-s').textContent = s;
+}
+tick();
+setInterval(tick, 1000);
+
+// ---------- Helpers ----------
+function submitToNetlify(formEl){
+  const data = new URLSearchParams(new FormData(formEl)).toString();
+  return fetch('/', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+    body: data
+  });
+}
+
+// ---------- Question form ----------
+document.getElementById('question-form').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const form = e.target;
+  const btn = document.getElementById('q-submit');
+  const status = document.getElementById('q-status');
+  const name = document.getElementById('q-name').value.trim();
+  const question = document.getElementById('q-text').value.trim();
+  if(!question){ return; }
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+  status.textContent = '';
+  status.className = 'status-msg';
+  try{
+    await submitToNetlify(form);
+
+    const subject = 'AMA Question' + (name ? ' — ' + name : '');
+    const body = (name ? 'From: ' + name + '\n\n' : '') + 'Question: ' + question;
+    const mailto = 'mailto:Obijegede@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    window.location.href = mailto;
+
+    status.textContent = 'Thank you — your question has been sent.';
+    status.className = 'status-msg ok';
+    form.reset();
+  }catch(err){
+    status.textContent = 'Something went wrong — please try again in a moment.';
+    status.className = 'status-msg err';
+  }finally{
+    btn.disabled = false;
+    btn.textContent = 'Submit question';
+  }
+});
+
+// ---------- RSVP form ----------
+document.getElementById('rsvp-form').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const form = e.target;
+  const btn = document.getElementById('r-submit');
+  const status = document.getElementById('r-status');
+  const name = document.getElementById('r-name').value.trim();
+  const child = document.getElementById('r-child').value;
+  const email = document.getElementById('r-email').value.trim();
+  const phone = document.getElementById('r-phone').value.trim();
+  if(!name || !child || !email){ return; }
+  btn.disabled = true;
+  btn.textContent = 'Registering...';
+  status.textContent = '';
+  status.className = 'status-msg';
+  try{
+    await submitToNetlify(form);
+
+    // Send the Zoom link automatically to the parent
+    let autoEmailOk = true;
+    try{
+      const fnRes = await fetch('/.netlify/functions/send-confirmation', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: new URLSearchParams({name, email, child}).toString()
+      });
+      if(!fnRes.ok) autoEmailOk = false;
+    }catch(fnErr){
+      autoEmailOk = false;
+    }
+
+    // Notify Obi of the new registration
+    const subject = 'AMA Registration — ' + name;
+    const body = 'Parent name: ' + name + '\nChild\'s year group: ' + child + '\nEmail: ' + email + (phone ? '\nWhatsApp: ' + phone : '') + '\n\nSee you Tuesday 25 August, 8:00–8:45.';
+    const mailto = 'mailto:Obijegede@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    window.location.href = mailto;
+
+    status.textContent = autoEmailOk
+      ? 'You\'re registered — check your inbox for the Zoom link.'
+      : 'You\'re registered — the Zoom link email may be delayed, but you\'re confirmed.';
+    status.className = 'status-msg ok';
+    form.reset();
+  }catch(err){
+    status.textContent = 'Something went wrong — please try again in a moment.';
+    status.className = 'status-msg err';
+  }finally{
+    btn.disabled = false;
+    btn.textContent = 'Register for the AMA';
+  }
+});
+
+// ---------- Init ----------
+</script>
+
+</body>
+</html>
