@@ -559,12 +559,7 @@ document.getElementById('question-form').addEventListener('submit', async functi
   try{
     await submitToNetlify(form);
 
-    const subject = 'AMA Question' + (name ? ' — ' + name : '');
-    const body = (name ? 'From: ' + name + '\n\n' : '') + 'Question: ' + question;
-    const mailto = 'mailto:Obijegede@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    window.location.href = mailto;
-
-    status.textContent = 'Thank you — your question has been sent.';
+    status.textContent = 'Thank you — your question has been received.';
     status.className = 'status-msg ok';
     form.reset();
   }catch(err){
@@ -594,28 +589,7 @@ document.getElementById('rsvp-form').addEventListener('submit', async function(e
   try{
     await submitToNetlify(form);
 
-    // Send the Zoom link automatically to the parent
-    let autoEmailOk = true;
-    try{
-      const fnRes = await fetch('/.netlify/functions/send-confirmation', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-        body: new URLSearchParams({name, email, child}).toString()
-      });
-      if(!fnRes.ok) autoEmailOk = false;
-    }catch(fnErr){
-      autoEmailOk = false;
-    }
-
-    // Notify Obi of the new registration
-    const subject = 'AMA Registration — ' + name;
-    const body = 'Parent name: ' + name + '\nChild\'s year group: ' + child + '\nEmail: ' + email + (phone ? '\nWhatsApp: ' + phone : '') + '\n\nSee you Tuesday 25 August, 8:00–8:45.';
-    const mailto = 'mailto:Obijegede@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    window.location.href = mailto;
-
-    status.textContent = autoEmailOk
-      ? 'You\'re registered — check your inbox for the Zoom link.'
-      : 'You\'re registered — the Zoom link email may be delayed, but you\'re confirmed.';
+    status.textContent = 'You\'re registered — check your inbox for the Zoom link.';
     status.className = 'status-msg ok';
     form.reset();
   }catch(err){
